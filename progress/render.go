@@ -191,6 +191,12 @@ func (p *Progress) generateTrackerStrDeterminate(value int64, total int64, maxLe
 		pFinishedDotsFraction = pFinishedDots - float64(int(pFinishedDots))
 	}
 	pFinishedLen := int(math.Floor(pFinishedDots))
+	// a value past the total (a tracker with AutoStopDisabled, or the overall
+	// tracker fed by one) would otherwise fill more than maxLen cells
+	if maxLen > 0 && pFinishedLen >= maxLen {
+		pFinishedLen = maxLen
+		pFinishedDotsFraction = 0
+	}
 
 	var pFinished, pInProgress, pUnfinished string
 	if pFinishedLen > 0 {

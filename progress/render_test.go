@@ -1395,3 +1395,17 @@ func TestProgress_RenderWithSortByIndex_OutOfOrderCompletion(t *testing.T) {
 
 	showOutputOnFailure(t, out)
 }
+
+func TestProgress_generateTrackerStrDeterminate_ValuePastTotal(t *testing.T) {
+	p := &Progress{}
+	p.Style()
+
+	full := p.generateTrackerStrDeterminate(100, 100, 10)
+	assert.Equal(t, "[##########]", full)
+	for _, value := range []int64{101, 150, 1000} {
+		assert.Equal(t, full, p.generateTrackerStrDeterminate(value, 100, 10), "value %d", value)
+	}
+
+	// a fraction of a cell past the end must not add a partial block either
+	assert.Equal(t, full, p.generateTrackerStrDeterminate(1005, 1000, 10))
+}
