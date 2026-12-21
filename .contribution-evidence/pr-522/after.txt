@@ -1,0 +1,5 @@
+go-pretty PR #522: one tracker at 150 / 100
+AutoStopDisabled=true; overall bar has 54 inner cells available
+
+Overshoot    ... 150.00% [<#>...........................]
+[######################################################] [0s]
